@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Poppins } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 import { ServiceWorkerRegistrar } from "@/components/providers/ServiceWorkerRegistrar";
@@ -7,6 +7,13 @@ import { ServiceWorkerRegistrar } from "@/components/providers/ServiceWorkerRegi
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -41,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} h-full`}
+      className={`${geistSans.variable} ${poppins.variable} h-full`}
       style={{ colorScheme: "dark" }}
     >
       <body className="h-full overflow-hidden bg-[#0d0d0f] text-[#f5f5f7]">

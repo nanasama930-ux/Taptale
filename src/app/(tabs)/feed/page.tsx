@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import { VideoCard } from "@/components/feed/VideoCard";
+import { TopNav } from "@/components/ui/TopNav";
 import { mockFeedItems } from "@/lib/mockData";
 import type { FeedItem } from "@/types";
 
@@ -72,14 +73,39 @@ export default function FeedPage() {
         ))}
       </div>
 
-      {/* Top status bar area */}
-      <div
-        className="absolute top-0 left-0 right-0 z-30 pointer-events-none"
+      {/* 顶部蒙层：750×377 设计稿换算 → 宽100% 高196px，位于视频上方、TopNav 下方 */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="https://p0.meituan.net/ingee/6a3bd54a61e9782faf2db134fc90c324109099.png"
+        alt=""
+        aria-hidden="true"
         style={{
-          height: "env(safe-area-inset-top, 44px)",
-          background: "linear-gradient(to bottom, rgba(0,0,0,0.4), transparent)",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "196px",
+          objectFit: "fill",
+          objectPosition: "top center",
+          zIndex: 10,
+          opacity: 0.8,
+          pointerEvents: "none",
+          display: "block",
+          /* 四周边缘渐隐：右侧和底部各留 40px 的渐变消融区，顶部和左侧保持实边 */
+          WebkitMaskImage:
+            "linear-gradient(to right, black 70%, transparent 100%), " +
+            "linear-gradient(to bottom, black 70%, transparent 100%)",
+          WebkitMaskComposite: "destination-in",
+          maskImage:
+            "linear-gradient(to right, black 70%, transparent 100%), " +
+            "linear-gradient(to bottom, black 70%, transparent 100%)",
+          maskComposite: "intersect",
         }}
+        draggable={false}
       />
+
+      {/* TopNav overlay */}
+      <TopNav overlay />
     </div>
   );
 }

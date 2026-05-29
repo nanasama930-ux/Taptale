@@ -58,17 +58,17 @@ export const currentUser = mockUsers[0];
 export const mockDramas: Drama[] = [
   {
     id: "d1",
-    title: "Moonlit Confidential",
-    originalTitle: "月下秘密",
+    title: "My Secret Husband",
+    originalTitle: "我的秘密老公",
     cover:
       "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=80",
-    tags: ["CEO x Secretary", "Office", "Slow Burn"],
+    tags: ["Fake Marriage", "Sweet Love", "Alpha CEO"],
     cpName: "HanJin × SuYi",
     status: "ongoing",
-    episodesCount: 24,
+    episodesCount: 56,
     rating: 9.2,
-    viewCount: 4200000,
-    likeCount: 380000,
+    viewCount: 1950000,
+    likeCount: 1950000,
     synopsis:
       "A cold CEO discovers his new secretary is his first love from ten years ago. What begins as professional distance slowly melts into undeniable longing...",
     year: 2024,
@@ -198,7 +198,7 @@ export const mockFeedItems: FeedItem[] = [
       index: 1,
       title: "First Meeting",
       videoUrl:
-        "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        "/vedio1.mp4",
       thumbnail:
         "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&q=80",
       duration: 180,
@@ -215,7 +215,7 @@ export const mockFeedItems: FeedItem[] = [
       index: 5,
       title: "The Oath",
       videoUrl:
-        "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+        "/vedio2.mp4",
       thumbnail:
         "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=800&q=80",
       duration: 240,
@@ -232,7 +232,7 @@ export const mockFeedItems: FeedItem[] = [
       index: 3,
       title: "Unheard Melody",
       videoUrl:
-        "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+        "/vedio3.mp4",
       thumbnail:
         "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80",
       duration: 210,
@@ -240,41 +240,33 @@ export const mockFeedItems: FeedItem[] = [
     caption: "He couldn't hear the music anymore, but he could still feel him 🎵",
     tags: ["HeartStringFrequency", "MusicBL", "ThaiDrama"],
   },
-  {
-    id: "f4",
-    drama: mockDramas[3],
-    episode: {
-      id: "e4-2",
-      dramaId: "d4",
-      index: 2,
-      title: "A Demon in the Kitchen",
-      videoUrl:
-        "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-      thumbnail:
-        "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80",
-      duration: 195,
-    },
-    caption: "Demon lord learning to make latte art is the content we deserve 😂☕",
-    tags: ["DevilsBargain", "FantasyBL", "SoFluffy"],
-  },
-  {
-    id: "f5",
-    drama: mockDramas[4],
-    episode: {
-      id: "e5-10",
-      dramaId: "d5",
-      index: 10,
-      title: "When Stars Align",
-      videoUrl:
-        "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4",
-      thumbnail:
-        "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=80",
-      duration: 260,
-    },
-    caption: "The soulmark reveal scene... I am NOT okay 😭✨",
-    tags: ["WeightOfStars", "SciFiBL", "KoreanDrama"],
-  },
 ];
+
+// ─── Drama Episode Feed Items (用于剧集列表页) ──────────────────────────────
+
+/** 为指定剧生成多集 FeedItem，视频循环使用 vedio1/2/3.mp4 */
+export function generateDramaFeedItems(dramaId: string): FeedItem[] {
+  const drama = mockDramas.find((d) => d.id === dramaId) || mockDramas[0];
+  const videos = ["/vedio1.mp4", "/vedio2.mp4", "/vedio3.mp4"];
+  const thumbnails = [
+    "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&q=80",
+    "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=800&q=80",
+    "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80",
+  ];
+  return Array.from({ length: drama.episodesCount }, (_, i) => ({
+    id: `${drama.id}-ep-${i + 1}`,
+    drama,
+    episode: {
+      id: `${drama.id}-e${i + 1}`,
+      dramaId: drama.id,
+      index: i + 1,
+      title: `Episode ${i + 1}`,
+      videoUrl: videos[i % 3],
+      thumbnail: thumbnails[i % 3],
+      duration: 180 + (i % 3) * 30,
+    },
+  }));
+}
 
 // ─── Mock Topics ───────────────────────────────────────────────────────────
 
